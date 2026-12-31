@@ -1,93 +1,47 @@
 # Inside the Network
 
-## CMPE 195A - Senior Design Project I, Spring 2026
+A Unity (C#) game that teaches how computer networks work. Each level covers one layer of the OSI model and one security threat.
 
-**Team:** Prince Erzel Ambida, Ye Yuan, Padmavathy Elencheliyan  
-**Advisor:** Ahmed Banafa
+SJSU senior design project, 2026. Built by a team of three.
 
----
+## Play it in your browser
 
-## Project Description
+| Layers | Threats | Made by | Link |
+|---|---|---|---|
+| Application | Exploit | **Prince Erzel Ambida** | [Play](https://princeambida.itch.io/application-layer) |
+| Session | Hijacking | **Prince Erzel Ambida** | [Play](https://princeambida.itch.io/session-layer) |
+| Presentation, Data Link | Phishing, Spoofing | Padmavathy Elencheliyan | [Play](https://padmae.itch.io/inside-the-network) |
+| Transport, Network | Denial of Service, Man-in-the-Middle | Ye Yuan | [Play](https://yeyuan9.itch.io/inside-the-network-transport-network-layers) |
 
-A network-themed 3D platformer game built in Unity (C#) where the player controls data, which obtains/loses headers and increases/decreases in size, as it is transmitted from an IoT device to a server, demonstrating how IoT devices function in a smart home environment. The game teaches introductory computer networking concepts through interactive gameplay.
+[Demo videos](https://drive.google.com/drive/folders/1CWV_RWbuc_rgF7uR-YurfzZKjzubUgU-?usp=drive_link)
 
-## Prototype Scope
+## My part
 
-Currently, almost all layers have fully functional games. The presentation, network, transport, and data link layers have games in WebGL for testing. Other level games will be finalized and all layer games will be combined into a single application by Expo.
+**Application Layer** ([code](UnityGame/LevelTemplates/ApplicationLayer/Assets/Scripts))
+The player carries client requests to the right server: HTTP, HTTPS, DNS, SMTP, IMAP, FTP or SSH. Some requests need a DNS lookup first. The game keeps score, runs a timer, and explains each answer.
 
-## System Architecture
-<img width="691" height="741" alt="image" src="https://github.com/user-attachments/assets/0be23f9d-8525-473b-8756-493a0862cdf9" />
+**Session Layer** ([code](UnityGame/LevelTemplates/SessionLayer/Assets/Scripts))
+Four short rounds on how a session works:
 
+- **Handshake:** set up each client's session in the right order, and reject the ones that fail the login check
+- **Token:** pass the token so only one side sends at a time
+- **Checkpoint:** save progress so a dropped link doesn't restart the transfer
+- **Quiz:** review questions
 
+## Open the source
 
+1. Install Unity 2022.3.62f3.
+2. In Unity Hub, choose **Add project from disk** and pick `UnityGame/LevelTemplates/ApplicationLayer` or `UnityGame/LevelTemplates/SessionLayer`.
 
-## Prerequisites
-The game's executable files are restricted to Windows PCs, based on build settings. Source code and WebGL demos can be viewed on any computer.
+## Folders
 
-## Installation
-Assuming a Windows operating system, download ZIP of all files in this project.
+| Folder | What's in it |
+|---|---|
+| `UnityGame/LevelTemplates` | A Unity project, package or Windows build for each finished layer |
+| `UnityGame/CurrentImplementation` | A Windows build with the menu and some levels |
+| `UnityGame/SourceCode` | Shared C# scripts |
+| `docs` | The early design document |
 
-## Running the Prototype
-After downloading and extracting the ZIP, the executable or files of each level will be present in their respective folders.
-Source code (C# scripts) is under UnityGame\SourceCode.
+## Team
 
-WebGL has playable games for application, presentation, session, transport, network, and data link layers.
-
-[Presentation and data link layers](https://padmae.itch.io/inside-the-network)
-
-[Transport and network layers](https://yeyuan9.itch.io/inside-the-network-transport-network-layers)
-
-[Application](https://princeambida.itch.io/application-layer)
-
-[Session](https://princeambida.itch.io/session-layer)
-
-
-## Testing
-For this application, testing mostly consists of ensuring that the game can be successfully completed (such as reaching the destination before the time limit or losing all shields), and ensuring that appropriate error messages will be displayed otherwise. The games that have not completed testing have not been added to this Github.
-
-## Demo
-[Demo video](https://drive.google.com/drive/folders/1CWV_RWbuc_rgF7uR-YurfzZKjzubUgU-?usp=drive_link)
-
-## Technical Stack
-
-| Component | Technology |
-|-----------|------------|
-| Game Engine | Unity (version 2022.3.62f3) |
-| Language | C# |
-| Graphics | 3D |
-| Platform | PC |
-
-## What's Next
-Finalize and combine remaining games into a single application. Application executable for Windows will be posted here, and WebGL will be updated to include entire app.
-Complete companion website with AI chatbot.
-
-## Project Structure
-
-```
-/
-├── README.md
-├── docs/
-│   └── design-document.md
-├── AIChatbot/           # Code used for AI chatbot and website
-│   └── FolderInfo.md
-├── UnityGame/           # All Unity related code and projects
-│   └── LevelTemplates/  # For prototype of each basic level
-│       └── LevelInfo.md
-│       └── PresentationLayer/  # Contains prototype of phishing maze
-└── references/          # Research and reference materials
-```
-
-## References
-
-1. SkyQuest, "IOT Smart Homes Market Growth Analysis," 2025. [Link](https://www.skyquestt.com/report/iot-smart-homes-market)
-2. M. Prvan and J. Ožegović, "Methods in Teaching Computer Networks: A Literature Review," *ACM Trans. Comput. Educ.*, vol. 20, no. 3, 2020. [Link](https://dl.acm.org/doi/10.1145/3394963)
-3. I. Miljanovic and T. Bradbury, "Game-based learning in computer science education: a scoping literature review," *Int. J. STEM Educ.*, vol. 10, no. 54, 2023. [Link](https://stemeducationjournal.springeropen.com/articles/10.1186/s40594-023-00447-2)
-
-
-## Transport and Network integration update (Ye Yuan)
-
-The Unity 2022.3.62f3 handoff, independent import packages, and button-wiring instructions are in
-[TransportNetworkLayers](UnityGame/LevelTemplates/TransportNetworkLayers/README.md).
-The three styled result buttons in each saved scene have empty On Click handlers for menu integration.
-The earlier [browser demo](https://yeyuan9.itch.io/inside-the-network-transport-network-layers)
-remains a separate Unity 6 release and does not demonstrate this update.
+Prince Erzel Ambida, Ye Yuan and Padmavathy Elencheliyan. Advisor: Ahmed Banafa.
